@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:tech_quiz/tech_quiz.dart';
 
 // Armazena as pontuações dos jogadores.
@@ -9,8 +10,7 @@ String lerResposta() {
   while (true) {
     stdout.write('Sua resposta: ');
 
-    String resposta =
-        (stdin.readLineSync() ?? '').trim().toUpperCase();
+    String resposta = (stdin.readLineSync() ?? '').trim().toUpperCase();
 
     if (['A', 'B', 'C', 'D'].contains(resposta)) {
       return resposta;
@@ -70,8 +70,7 @@ void mostrarResultado(String nome, int acertos, int total) {
 // Apresenta o ranking de jogadores.
 void mostrarRanking() {
   ranking.sort((a, b) {
-    int comparacao =
-        b['percentual'].compareTo(a['percentual']);
+    int comparacao = b['percentual'].compareTo(a['percentual']);
 
     if (comparacao == 0) {
       return b['acertos'].compareTo(a['acertos']);
@@ -182,8 +181,7 @@ bool jogarNovamente() {
   while (true) {
     stdout.write('\nDeseja jogar novamente? (S/N): ');
 
-    String opcao =
-        (stdin.readLineSync() ?? '').trim().toUpperCase();
+    String opcao = (stdin.readLineSync() ?? '').trim().toUpperCase();
 
     if (opcao == 'S') {
       return true;
